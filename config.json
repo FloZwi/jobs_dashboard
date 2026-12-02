@@ -1,19 +1,82 @@
 {
   "gehalt_ziel_min": 90000,
   "min_beobachtungstage": 14,
-  "ausschluss_orte": ["Düsseldorf"],
+  "ausschluss_orte": [
+    "Düsseldorf"
+  ],
   "regionen": [
-    {"name": "Umkreis Iserlohn", "wo": "Iserlohn", "umkreis": 50},
-    {"name": "Dortmund", "wo": "Dortmund", "umkreis": 25},
-    {"name": "Wuppertal", "wo": "Wuppertal", "umkreis": 20},
-    {"name": "Essen", "wo": "Essen", "umkreis": 20},
-    {"name": "Sauerland", "wo": "Meschede", "umkreis": 40}
+    {
+      "name": "Umkreis Iserlohn",
+      "wo": "Iserlohn",
+      "umkreis": 50
+    },
+    {
+      "name": "Dortmund",
+      "wo": "Dortmund",
+      "umkreis": 25
+    },
+    {
+      "name": "Wuppertal",
+      "wo": "Wuppertal",
+      "umkreis": 20
+    },
+    {
+      "name": "Essen",
+      "wo": "Essen",
+      "umkreis": 20
+    },
+    {
+      "name": "Sauerland",
+      "wo": "Meschede",
+      "umkreis": 40
+    }
   ],
   "rollen": [
-    {"name": "Creative Director", "was": "Creative Director", "regex": "creative.?director|kreativdirektor|kreativ.?chef|head of creative|creative lead"},
-    {"name": "Brand & Communication Lead", "was": "Head of Brand Communication", "regex": "(head|lead|leit|director).*(brand|marke|kommunikation|communication)|(brand|marken|kommunikations).*(leit|lead|head|director)"},
-    {"name": "Agenturleitung", "was": "Agenturleitung", "regex": "agenturleit|head of agency|leitung.*agentur"},
-    {"name": "Teamlead Grafik/Design", "was": "Teamleitung Grafik Design", "regex": "(team.?lead|teamleit|leitung|lead).*(grafik|design|kreativ)|(grafik|design).*(leit|lead)"},
-    {"name": "Marketingleitung", "was": "Leiter Marketing Kommunikation", "regex": "leiter.*marketing|head of marketing|marketingleit|leitung marketing|leitung.*kommunikation"}
+    {
+      "name": "Creative Director",
+      "was": [
+        "Creative Director",
+        "Kreativdirektor",
+        "Head of Creative",
+        "Kreativchef"
+      ],
+      "regex": "creative.?director|kreativdirektor|kreativ.?chef|head of creative|creative lead"
+    },
+    {
+      "name": "Brand & Communication Lead",
+      "was": [
+        "Head of Brand",
+        "Brand Communication",
+        "Leiter Kommunikation",
+        "Head of Communications"
+      ],
+      "regex": "(head|lead|leit|director).*(brand|marke|kommunikation|communication)|(brand|marken|kommunikations).*(leit|lead|head|director)"
+    },
+    {
+      "name": "Agenturleitung",
+      "was": [
+        "Agenturleitung",
+        "Head of Agency"
+      ],
+      "regex": "agenturleit|head of agency|leitung.*agentur"
+    },
+    {
+      "name": "Teamlead Grafik/Design",
+      "was": [
+        "Teamleitung Grafik",
+        "Teamleiter Design",
+        "Lead Designer"
+      ],
+      "regex": "(team.?lead|teamleit|leitung|lead).*(grafik|design|kreativ)|(grafik|design).*(leit|lead)"
+    },
+    {
+      "name": "Marketingleitung",
+      "was": [
+        "Leiter Marketing",
+        "Head of Marketing",
+        "Marketingleiter"
+      ],
+      "regex": "leiter.*marketing|head of marketing|marketingleit|leitung marketing|leitung.*kommunikation"
+    }
   ]
 }
