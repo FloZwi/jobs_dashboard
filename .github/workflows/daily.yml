@@ -26,3 +26,4 @@ jobs:
           MAIL_USER: ${{ secrets.MAIL_USER }}
           MAIL_PASS: ${{ secrets.MAIL_PASS }}
           MAIL_TO: ${{ secrets.MAIL_TO }}
+          MAIL_PORT: ${{ secrets.MAIL_PORT }}
