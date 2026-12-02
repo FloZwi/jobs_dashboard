@@ -7,6 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).parent
 DATA = ROOT / "data"
 BASE = "https://rest.arbeitsagentur.de/jobboerse/jobsuche-service/pc"
+_SHOWN = []
 VERSIONS = ["v6", "v4"]  # Suche: zuerst v6, sonst v4 (die funktionierende Version wird gemerkt)
 HDR = {"X-API-Key": "jobboerse-jobsuche", "User-Agent": "job-dashboard/1.0"}
 TODAY = date.today().isoformat()
@@ -46,8 +47,25 @@ def get_search(q):
         if d is not None:
             VERSIONS.remove(v)
             VERSIONS.insert(0, v)
+            if not _SHOWN:
+                _SHOWN.append(1)
+                print(f"DIAGNOSE Version={v} Typ={type(d).__name__} Schluessel={list(d)[:12] if isinstance(d, dict) else '-'}")
+                print("DIAGNOSE Vorschau:", json.dumps(d, ensure_ascii=False)[:700])
             return d
     return None
+
+
+def extract_items(d):
+    """Findet die Stellenliste, egal wie die Schnittstelle sie nennt."""
+    if isinstance(d, list):
+        return [x for x in d if isinstance(x, dict)]
+    for k in ("stellenangebote", "jobs", "items", "results", "content"):
+        if isinstance(d.get(k), list):
+            return d[k]
+    for v in d.values():
+        if isinstance(v, list) and v and isinstance(v[0], dict):
+            return v
+    return []
 
 
 def search(was, region, pages=2):
@@ -59,7 +77,7 @@ def search(was, region, pages=2):
         d = get_search(q)
         if d is None:
             return out, page > 1
-        items = d.get("stellenangebote") or d.get("jobs") or d.get("items") or []
+        items = extract_items(d)
         out += items
         if len(items) < 50:
             break
@@ -88,8 +106,8 @@ def collect(cfg, jobs, history):
             rx = re.compile(rolle["regex"], re.I)
             matched = set()
             for s in items:
-                ref = s.get("refnr")
-                ort = (s.get("arbeitsort") or {}).get("ort", "")
+                ref = s.get("refnr") or s.get("referenznummer")
+                ort = (s.get("arbeitsort") or {}).get("ort", "") or s.get("ort", "")
                 titel = s.get("titel") or s.get("beruf") or ""
                 if not ref or not rx.search(titel):
                     continue
@@ -107,6 +125,7 @@ def collect(cfg, jobs, history):
                 if rolle["name"] not in j["rollen"]:
                     j["rollen"].append(rolle["name"])
                 seen.add(ref)
+            print(f"{rolle['name']} / {region['name']}: roh={len(items)}, passend={len(matched)}")
             history.append({"datum": TODAY, "region": region["name"], "rolle": rolle["name"],
                             "treffer": len(matched), "roh": len(items)})
     for ref, j in jobs.items():
