@@ -8,6 +8,7 @@ ROOT = Path(__file__).parent
 DATA = ROOT / "data"
 BASE = "https://rest.arbeitsagentur.de/jobboerse/jobsuche-service/pc"
 _SHOWN = []
+_SHOWN2 = []
 VERSIONS = ["v6", "v4"]  # Suche: zuerst v6, sonst v4 (die funktionierende Version wird gemerkt)
 HDR = {"X-API-Key": "jobboerse-jobsuche", "User-Agent": "job-dashboard/1.0"}
 TODAY = date.today().isoformat()
@@ -59,7 +60,7 @@ def extract_items(d):
     """Findet die Stellenliste, egal wie die Schnittstelle sie nennt."""
     if isinstance(d, list):
         return [x for x in d if isinstance(x, dict)]
-    for k in ("stellenangebote", "jobs", "items", "results", "content"):
+    for k in ("ergebnisliste", "stellenangebote", "jobs", "items", "results", "content"):
         if isinstance(d.get(k), list):
             return d[k]
     for v in d.values():
@@ -94,31 +95,82 @@ def salary_from_text(txt):
     return [min(v[0] for v in vals), max(v[1] for v in vals)] if vals else None
 
 
+REF_RX = re.compile(r"^\d{4,6}-[\w-]+-[SAB]$")
+
+
+def pick(s, *keys):
+    for k in keys:
+        v = s.get(k)
+        if v:
+            return v
+    return ""
+
+
+def item_ref(s):
+    r = pick(s, "refnr", "referenznummer", "hashId", "stellenangebotsId", "id", "kennziffer")
+    if r:
+        return str(r)
+    for v in s.values():
+        if isinstance(v, str) and REF_RX.match(v):
+            return v
+    return "x" + str(abs(hash((pick(s, "stellenangebotsTitel", "titel"), str(s.get("arbeitgeber"))))))
+
+
+def item_ort(s):
+    for loc in s.get("stellenlokationen") or []:
+        a = (loc or {}).get("adresse") or {}
+        if a.get("ort"):
+            return a["ort"]
+    return (s.get("arbeitsort") or {}).get("ort", "") or s.get("ort", "")
+
+
+def item_employer(s):
+    a = pick(s, "arbeitgeber", "arbeitgebername", "arbeitgeberName", "firmenname", "firma")
+    return a.get("name", "") if isinstance(a, dict) else a
+
+
+def item_salary(s):
+    von, bis = s.get("gehaltsspanneVon"), s.get("gehaltsspanneBis")
+    art = str(s.get("verguetungsangabe") or "").upper()
+    if (not von and not bis) or "STUND" in art:
+        return None
+    f = 12 if "MONAT" in art else 1
+    return [int((von or bis) * f), int((bis or von) * f)]
+
+
 def collect(cfg, jobs, history):
     seen, all_ok = set(), True
     history[:] = [h for h in history if h["datum"] != TODAY]
     for region in cfg["regionen"]:
         for rolle in cfg["rollen"]:
-            items, ok = search(rolle["was"], region)
+            terms = rolle["was"] if isinstance(rolle["was"], list) else [rolle["was"]]
+            items, ok = [], True
+            for t in terms:
+                it, o = search(t, region)
+                items += it
+                ok = ok and o
             if not ok:
                 all_ok = False
                 continue
             rx = re.compile(rolle["regex"], re.I)
             matched = set()
             for s in items:
-                ref = s.get("refnr") or s.get("referenznummer")
-                ort = (s.get("arbeitsort") or {}).get("ort", "") or s.get("ort", "")
-                titel = s.get("titel") or s.get("beruf") or ""
-                if not ref or not rx.search(titel):
+                if not _SHOWN2:
+                    _SHOWN2.append(1)
+                    print("DIAGNOSE Felder einer Stelle:", sorted(s))
+                ref, ort = item_ref(s), item_ort(s)
+                titel = pick(s, "stellenangebotsTitel", "titel", "beruf")
+                if not titel or not rx.search(titel):
                     continue
                 if any(x.lower() in ort.lower() for x in cfg["ausschluss_orte"]):
                     continue
                 matched.add(ref)
                 j = jobs.setdefault(ref, {
-                    "titel": titel, "arbeitgeber": s.get("arbeitgeber", ""), "ort": ort,
+                    "titel": titel, "arbeitgeber": item_employer(s), "ort": ort,
                     "url": f"https://www.arbeitsagentur.de/jobsuche/jobdetail/{ref}",
-                    "veroeffentlicht": s.get("aktuelleVeroeffentlichungsdatum"),
-                    "first_seen": TODAY, "regionen": [], "rollen": [], "gehalt": None, "gehalt_geprueft": False})
+                    "veroeffentlicht": pick(s, "veroeffentlichungsdatum", "aktuelleVeroeffentlichungsdatum", "modifikationsTimestamp"),
+                    "first_seen": TODAY, "regionen": [], "rollen": [], "gehalt": None, "gehalt_geprueft": True})
+                j["gehalt"] = item_salary(s) or j.get("gehalt")
                 j["last_seen"] = TODAY
                 if region["name"] not in j["regionen"]:
                     j["regionen"].append(region["name"])
@@ -219,7 +271,6 @@ def main():
     collect(cfg, jobs, history)
     if not any(h["datum"] == TODAY for h in history):
         sys.exit("Alle Abfragen sind gescheitert, es wird nichts gespeichert. Siehe Meldungen oben.")
-    fetch_gehalt(jobs)
     tage = analyze(jobs, history, cfg, insights)
     save("jobs.json", jobs); save("history.json", history); save("insights.json", insights)
     write_md(insights, tage)
