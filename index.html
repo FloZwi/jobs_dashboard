@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Job-Dashboard</title>
+<style>
+:root{--bg:#f6f8f9;--ink:#1c2b31;--mut:#5b6e76;--line:#d3dde1;--row:#fff;--acc:#0e4659;--ok:#1a7f64;--warn:#b9811b}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1a1e;--ink:#e6eef1;--mut:#9fb2ba;--line:#26383f;--row:#15252b;--acc:#7cc4da;--ok:#4cc29f;--warn:#e0a94a}}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif;padding:24px clamp(14px,4vw,48px);max-width:1000px}
+h1{font-style:italic;font-weight:800;color:var(--acc);margin:0 0 16px}h2{font-size:17px;color:var(--acc);margin:28px 0 8px}
+.ins,.job{background:var(--row);border-left:5px solid var(--line);padding:10px 14px;margin-bottom:6px}
+.ins.belegt{border-color:var(--warn)}.ins.vorläufig{border-color:var(--mut)}.ins.überholt{opacity:.5}
+.job.neu{border-color:var(--ok)}.m{color:var(--mut);font-size:13px}a{color:var(--acc)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}select,button{font:inherit;padding:5px 8px}
+</style></head><body>
+<h1>Job-Dashboard</h1><div class="m" id="stand"></div>
+<h2>Was die Daten über meine Wunschkriterien sagen</h2><div id="ins"></div>
+<h2>Aktuelle Stellen</h2>
+<div class="bar"><select id="r"><option value="">Alle Regionen</option></select><select id="o"><option value="">Alle Rollen</option></select>
+<select id="n"><option value="">Alle</option><option value="1">Nur neu (3 Tage)</option></select></div>
+<div id="list"></div>
+<script>
+var J={},I={},S={};try{S=JSON.parse(localStorage.getItem("st")||"{}")}catch(e){}
+function e(x){return String(x==null?"":x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function days(d){return (Date.now()-new Date(d))/864e5}
+function draw(){
+var r=rr.value,o=oo.value,n=nn.value,a=Object.keys(J).map(function(k){var j=J[k];j.id=k;return j}).filter(function(j){return j.aktiv&&(!r||j.regionen.indexOf(r)>=0)&&(!o||j.rollen.indexOf(o)>=0)&&(!n||days(j.first_seen)<=3)}).sort(function(x,y){return x.first_seen<y.first_seen?1:-1});
+list.innerHTML=a.map(function(j){var g=j.gehalt?" · "+j.gehalt[0]/1000+"–"+j.gehalt[1]/1000+" T€":"";
+return '<div class="job'+(days(j.first_seen)<=3?" neu":"")+'"><b><a href="'+e(j.url)+'" target="_blank" rel="noopener">'+e(j.titel)+'</a></b><div class="m">'+e(j.arbeitgeber)+" · "+e(j.ort)+g+" · "+e(j.regionen.join(", "))+" · seit "+e(j.first_seen)+'</div><button data-i="'+j.id+'">'+(S[j.id]?"Gemerkt ✓":"Merken")+"</button></div>"}).join("")||"Keine Treffer."}
+var rr=document.getElementById("r"),oo=document.getElementById("o"),nn=document.getElementById("n"),list=document.getElementById("list");
+Promise.all([fetch("data/jobs.json").then(function(x){return x.json()}),fetch("data/insights.json").then(function(x){return x.json()})]).then(function(v){
+J=v[0];I=v[1];var R={},O={};Object.values(J).forEach(function(j){j.regionen.forEach(function(x){R[x]=1});j.rollen.forEach(function(x){O[x]=1})});
+Object.keys(R).forEach(function(x){rr.add(new Option(x,x))});Object.keys(O).forEach(function(x){oo.add(new Option(x,x))});
+var all=Object.values(J);document.getElementById("stand").textContent=all.filter(function(j){return j.aktiv}).length+" aktive Stellen";
+ins.innerHTML=Object.values(I).sort(function(a,b){return a.status<b.status?-1:1}).map(function(i){return '<div class="ins '+e(i.status)+'"><b>'+e(i.status)+"</b>: "+e(i.text)+" "+e(i.empfehlung)+' <span class="m">(seit '+e(i.seit)+")</span></div>"}).join("")||'<div class="m">Noch keine Erkenntnisse. Sie entstehen nach einigen Tagen Beobachtung.</div>';
+draw()}).catch(function(){list.textContent="Noch keine Daten. Zuerst fetch_jobs.py laufen lassen."});
+var ins=document.getElementById("ins");
+[rr,oo,nn].forEach(function(s){s.addEventListener("change",draw)});
+document.addEventListener("click",function(ev){var b=ev.target.closest("button[data-i]");if(!b)return;S[b.dataset.i]=!S[b.dataset.i];try{localStorage.setItem("st",JSON.stringify(S))}catch(x){}draw()});
+</script></body></html>
