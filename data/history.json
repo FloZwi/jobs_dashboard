@@ -10,67 +10,67 @@
   "datum": "2026-12-02",
   "region": "Umkreis Iserlohn",
   "rolle": "Brand & Communication Lead",
-  "treffer": 0,
-  "roh": 0
+  "treffer": 3,
+  "roh": 37
  },
  {
   "datum": "2026-12-02",
   "region": "Umkreis Iserlohn",
   "rolle": "Agenturleitung",
-  "treffer": 0,
+  "treffer": 1,
   "roh": 1
  },
  {
   "datum": "2026-12-02",
   "region": "Umkreis Iserlohn",
   "rolle": "Teamlead Grafik/Design",
-  "treffer": 0,
-  "roh": 1
- },
- {
-  "datum": "2026-12-02",
-  "region": "Umkreis Iserlohn",
-  "rolle": "Marketingleitung",
-  "treffer": 0,
-  "roh": 4
- },
- {
-  "datum": "2026-12-02",
-  "region": "Dortmund",
-  "rolle": "Creative Director",
-  "treffer": 0,
-  "roh": 0
- },
- {
-  "datum": "2026-12-02",
-  "region": "Dortmund",
-  "rolle": "Brand & Communication Lead",
-  "treffer": 0,
-  "roh": 0
- },
- {
-  "datum": "2026-12-02",
-  "region": "Dortmund",
-  "rolle": "Agenturleitung",
-  "treffer": 0,
-  "roh": 0
- },
- {
-  "datum": "2026-12-02",
-  "region": "Dortmund",
-  "rolle": "Teamlead Grafik/Design",
-  "treffer": 0,
-  "roh": 0
- },
- {
-  "datum": "2026-12-02",
-  "region": "Dortmund",
-  "rolle": "Marketingleitung",
   "treffer": 0,
   "roh": 2
  },
  {
   "datum": "2026-12-02",
+  "region": "Umkreis Iserlohn",
+  "rolle": "Marketingleitung",
+  "treffer": 3,
+  "roh": 24
+ },
+ {
+  "datum": "2026-12-02",
+  "region": "Dortmund",
+  "rolle": "Creative Director",
+  "treffer": 0,
+  "roh": 0
+ },
+ {
+  "datum": "2026-12-02",
+  "region": "Dortmund",
+  "rolle": "Brand & Communication Lead",
+  "treffer": 1,
+  "roh": 18
+ },
+ {
+  "datum": "2026-12-02",
+  "region": "Dortmund",
+  "rolle": "Agenturleitung",
+  "treffer": 0,
+  "roh": 0
+ },
+ {
+  "datum": "2026-12-02",
+  "region": "Dortmund",
+  "rolle": "Teamlead Grafik/Design",
+  "treffer": 0,
+  "roh": 1
+ },
+ {
+  "datum": "2026-12-02",
+  "region": "Dortmund",
+  "rolle": "Marketingleitung",
+  "treffer": 1,
+  "roh": 12
+ },
+ {
+  "datum": "2026-12-02",
   "region": "Wuppertal",
   "rolle": "Creative Director",
   "treffer": 0,
@@ -81,7 +81,7 @@
   "region": "Wuppertal",
   "rolle": "Brand & Communication Lead",
   "treffer": 0,
-  "roh": 0
+  "roh": 5
  },
  {
   "datum": "2026-12-02",
@@ -101,22 +101,22 @@
   "datum": "2026-12-02",
   "region": "Wuppertal",
   "rolle": "Marketingleitung",
-  "treffer": 0,
-  "roh": 0
+  "treffer": 1,
+  "roh": 5
  },
  {
   "datum": "2026-12-02",
   "region": "Essen",
   "rolle": "Creative Director",
   "treffer": 0,
-  "roh": 0
+  "roh": 2
  },
  {
   "datum": "2026-12-02",
   "region": "Essen",
   "rolle": "Brand & Communication Lead",
-  "treffer": 0,
-  "roh": 0
+  "treffer": 2,
+  "roh": 19
  },
  {
   "datum": "2026-12-02",
@@ -130,14 +130,14 @@
   "region": "Essen",
   "rolle": "Teamlead Grafik/Design",
   "treffer": 0,
-  "roh": 0
+  "roh": 3
  },
  {
   "datum": "2026-12-02",
   "region": "Essen",
   "rolle": "Marketingleitung",
-  "treffer": 0,
-  "roh": 1
+  "treffer": 2,
+  "roh": 16
  },
  {
   "datum": "2026-12-02",
@@ -151,13 +151,13 @@
   "region": "Sauerland",
   "rolle": "Brand & Communication Lead",
   "treffer": 0,
-  "roh": 0
+  "roh": 6
  },
  {
   "datum": "2026-12-02",
   "region": "Sauerland",
   "rolle": "Agenturleitung",
-  "treffer": 0,
+  "treffer": 1,
   "roh": 1
  },
  {
@@ -165,13 +165,13 @@
   "region": "Sauerland",
   "rolle": "Teamlead Grafik/Design",
   "treffer": 0,
-  "roh": 1
+  "roh": 2
  },
  {
   "datum": "2026-12-02",
   "region": "Sauerland",
   "rolle": "Marketingleitung",
-  "treffer": 0,
-  "roh": 0
+  "treffer": 1,
+  "roh": 4
  }
 ]
