@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Holt täglich Stellen der Bundesagentur für Arbeit, sammelt sie und prüft Thesen (Korrektivfunktion)."""
-import base64, json, re, statistics, sys, time, urllib.parse, urllib.request
+import base64, json, re, statistics, sys, time, urllib.error, urllib.parse, urllib.request
 from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).parent
 DATA = ROOT / "data"
-API = "https://rest.arbeitsagentur.de/jobboerse/jobsuche-service/pc/v4"
+BASE = "https://rest.arbeitsagentur.de/jobboerse/jobsuche-service/pc"
+VERSIONS = ["v6", "v4"]  # Suche: zuerst v6, sonst v4 (die funktionierende Version wird gemerkt)
 HDR = {"X-API-Key": "jobboerse-jobsuche", "User-Agent": "job-dashboard/1.0"}
 TODAY = date.today().isoformat()
 
@@ -27,10 +28,25 @@ def get(url):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers=HDR), timeout=40) as r:
                 return json.load(r)
+        except urllib.error.HTTPError as e:
+            err = f"HTTP {e.code} {e.read()[:150]!r}"
+            if e.code in (400, 403, 404):  # nicht vorübergehend, Wiederholen bringt nichts
+                break
+            time.sleep(2 * (i + 1))
         except Exception as e:
             err = e
             time.sleep(2 * (i + 1))
     print("Abruf fehlgeschlagen:", url, err, file=sys.stderr)
+    return None
+
+
+def get_search(q):
+    for v in list(VERSIONS):
+        d = get(f"{BASE}/{v}/jobs?{q}")
+        if d is not None:
+            VERSIONS.remove(v)
+            VERSIONS.insert(0, v)
+            return d
     return None
 
 
@@ -40,10 +56,10 @@ def search(was, region, pages=2):
     for page in range(1, pages + 1):
         q = urllib.parse.urlencode({"angebotsart": 1, "was": was, "wo": region["wo"],
                                     "umkreis": region["umkreis"], "size": 50, "page": page, "pav": "false"})
-        d = get(f"{API}/jobs?{q}")
+        d = get_search(q)
         if d is None:
             return out, page > 1
-        items = d.get("stellenangebote") or []
+        items = d.get("stellenangebote") or d.get("jobs") or d.get("items") or []
         out += items
         if len(items) < 50:
             break
@@ -105,7 +121,7 @@ def fetch_gehalt(jobs, cap=80):
     for ref, j in jobs.items():
         if j.get("gehalt_geprueft") or not j.get("aktiv") or n >= cap:
             continue
-        d = get(f"{API}/jobdetails/{base64.b64encode(ref.encode()).decode()}")
+        d = get(f"{BASE}/v4/jobdetails/{urllib.parse.quote(base64.urlsafe_b64encode(ref.encode()).decode())}")
         n += 1
         if d is not None:
             j["gehalt"] = salary_from_text(json.dumps(d, ensure_ascii=False))
@@ -182,6 +198,8 @@ def main():
     cfg = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
     jobs, history, insights = load("jobs.json", {}), load("history.json", []), load("insights.json", {})
     collect(cfg, jobs, history)
+    if not any(h["datum"] == TODAY for h in history):
+        sys.exit("Alle Abfragen sind gescheitert, es wird nichts gespeichert. Siehe Meldungen oben.")
     fetch_gehalt(jobs)
     tage = analyze(jobs, history, cfg, insights)
     save("jobs.json", jobs); save("history.json", history); save("insights.json", insights)
