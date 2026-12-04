@@ -19,7 +19,7 @@
    120000
   ],
   "gehalt_geprueft": true,
-  "last_seen": "2026-12-03",
+  "last_seen": "2026-12-04",
   "aktiv": true
  },
  "19397-0069021886-S": {
@@ -38,7 +38,7 @@
   ],
   "gehalt": null,
   "gehalt_geprueft": true,
-  "last_seen": "2026-12-03",
+  "last_seen": "2026-12-04",
   "aktiv": true
  },
  "10001-1004072236-S": {
@@ -57,7 +57,7 @@
   ],
   "gehalt": null,
   "gehalt_geprueft": true,
-  "last_seen": "2026-12-03",
+  "last_seen": "2026-12-04",
   "aktiv": true
  },
  "10000-1208420699-S": {
@@ -76,7 +76,7 @@
   ],
   "gehalt": null,
   "gehalt_geprueft": true,
-  "last_seen": "2026-12-03",
+  "last_seen": "2026-12-04",
   "aktiv": true
  },
  "10000-1208620017-S": {
@@ -96,7 +96,7 @@
   ],
   "gehalt": null,
   "gehalt_geprueft": true,
-  "last_seen": "2026-12-03",
+  "last_seen": "2026-12-04",
   "aktiv": true
  },
  "10001-1004056895-S": {
@@ -116,7 +116,25 @@
   ],
   "gehalt": null,
   "gehalt_geprueft": true,
-  "last_seen": "2026-12-03",
+  "last_seen": "2026-12-04",
+  "aktiv": true
+ },
+ "11858-SDE-137792-STA-S": {
+  "titel": "Marketingleitung (m/w/d)",
+  "arbeitgeber": "Askari Sport GmbH",
+  "ort": "Lüdinghausen",
+  "url": "https://www.arbeitsagentur.de/jobsuche/jobdetail/11858-SDE-137792-STA-S",
+  "veroeffentlicht": "",
+  "first_seen": "2026-12-04",
+  "regionen": [
+   "Umkreis Iserlohn"
+  ],
+  "rollen": [
+   "Marketingleitung"
+  ],
+  "gehalt": null,
+  "gehalt_geprueft": true,
+  "last_seen": "2026-12-04",
   "aktiv": true
  }
 }
