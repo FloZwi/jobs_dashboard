@@ -1,2 +1,2 @@
-# Erkenntnisse (Stand 2026-12-04, 3 Beobachtungstage)
+# Erkenntnisse (Stand 2026-12-05, 4 Beobachtungstage)
 
