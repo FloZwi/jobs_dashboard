@@ -1,66 +1,86 @@
 {
  "region|Creative Director|Umkreis Iserlohn": {
-  "text": "„Creative Director“ im Raum Umkreis Iserlohn: in 13 Tagen keine einzige passende Anzeige.",
-  "status": "vorläufig",
+  "text": "„Creative Director“ im Raum Umkreis Iserlohn: in 14 Tagen keine einzige passende Anzeige.",
+  "status": "belegt",
   "empfehlung": "Auch in den anderen Regionen nichts: Titel oder Radius lockern.",
   "seit": "2026-12-06",
-  "aktualisiert": "2026-12-14",
+  "aktualisiert": "2026-12-15",
   "verlauf": [
    {
     "datum": "2026-12-06",
     "status": "vorläufig"
+   },
+   {
+    "datum": "2026-12-15",
+    "status": "belegt"
    }
   ]
  },
  "region|Creative Director|Dortmund": {
-  "text": "„Creative Director“ im Raum Dortmund: in 13 Tagen keine einzige passende Anzeige.",
-  "status": "vorläufig",
+  "text": "„Creative Director“ im Raum Dortmund: in 14 Tagen keine einzige passende Anzeige.",
+  "status": "belegt",
   "empfehlung": "Auch in den anderen Regionen nichts: Titel oder Radius lockern.",
   "seit": "2026-12-06",
-  "aktualisiert": "2026-12-14",
+  "aktualisiert": "2026-12-15",
   "verlauf": [
    {
     "datum": "2026-12-06",
     "status": "vorläufig"
+   },
+   {
+    "datum": "2026-12-15",
+    "status": "belegt"
    }
   ]
  },
  "region|Creative Director|Wuppertal": {
-  "text": "„Creative Director“ im Raum Wuppertal: in 13 Tagen keine einzige passende Anzeige.",
-  "status": "vorläufig",
+  "text": "„Creative Director“ im Raum Wuppertal: in 14 Tagen keine einzige passende Anzeige.",
+  "status": "belegt",
   "empfehlung": "Auch in den anderen Regionen nichts: Titel oder Radius lockern.",
   "seit": "2026-12-06",
-  "aktualisiert": "2026-12-14",
+  "aktualisiert": "2026-12-15",
   "verlauf": [
    {
     "datum": "2026-12-06",
     "status": "vorläufig"
+   },
+   {
+    "datum": "2026-12-15",
+    "status": "belegt"
    }
   ]
  },
  "region|Creative Director|Essen": {
-  "text": "„Creative Director“ im Raum Essen: in 13 Tagen keine einzige passende Anzeige.",
-  "status": "vorläufig",
+  "text": "„Creative Director“ im Raum Essen: in 14 Tagen keine einzige passende Anzeige.",
+  "status": "belegt",
   "empfehlung": "Auch in den anderen Regionen nichts: Titel oder Radius lockern.",
   "seit": "2026-12-06",
-  "aktualisiert": "2026-12-14",
+  "aktualisiert": "2026-12-15",
   "verlauf": [
    {
     "datum": "2026-12-06",
     "status": "vorläufig"
+   },
+   {
+    "datum": "2026-12-15",
+    "status": "belegt"
    }
   ]
  },
  "region|Creative Director|Sauerland": {
-  "text": "„Creative Director“ im Raum Sauerland: in 13 Tagen keine einzige passende Anzeige.",
-  "status": "vorläufig",
+  "text": "„Creative Director“ im Raum Sauerland: in 14 Tagen keine einzige passende Anzeige.",
+  "status": "belegt",
   "empfehlung": "Auch in den anderen Regionen nichts: Titel oder Radius lockern.",
   "seit": "2026-12-06",
-  "aktualisiert": "2026-12-14",
+  "aktualisiert": "2026-12-15",
   "verlauf": [
    {
     "datum": "2026-12-06",
     "status": "vorläufig"
+   },
+   {
+    "datum": "2026-12-15",
+    "status": "belegt"
    }
   ]
  },
@@ -82,128 +102,164 @@
   ]
  },
  "region|Brand & Communication Lead|Sauerland": {
-  "text": "„Brand & Communication Lead“ im Raum Sauerland: in 13 Tagen keine einzige passende Anzeige.",
-  "status": "vorläufig",
+  "text": "„Brand & Communication Lead“ im Raum Sauerland: in 14 Tagen keine einzige passende Anzeige.",
+  "status": "belegt",
   "empfehlung": "Gibt es dagegen in: Umkreis Iserlohn, Dortmund, Wuppertal, Essen",
   "seit": "2026-12-06",
-  "aktualisiert": "2026-12-14",
+  "aktualisiert": "2026-12-15",
   "verlauf": [
    {
     "datum": "2026-12-06",
     "status": "vorläufig"
+   },
+   {
+    "datum": "2026-12-15",
+    "status": "belegt"
    }
   ]
  },
  "region|Agenturleitung|Dortmund": {
-  "text": "„Agenturleitung“ im Raum Dortmund: in 13 Tagen keine einzige passende Anzeige.",
-  "status": "vorläufig",
+  "text": "„Agenturleitung“ im Raum Dortmund: in 14 Tagen keine einzige passende Anzeige.",
+  "status": "belegt",
   "empfehlung": "Gibt es dagegen in: Umkreis Iserlohn, Sauerland",
   "seit": "2026-12-06",
-  "aktualisiert": "2026-12-14",
+  "aktualisiert": "2026-12-15",
   "verlauf": [
    {
     "datum": "2026-12-06",
     "status": "vorläufig"
+   },
+   {
+    "datum": "2026-12-15",
+    "status": "belegt"
    }
   ]
  },
  "region|Agenturleitung|Wuppertal": {
-  "text": "„Agenturleitung“ im Raum Wuppertal: in 13 Tagen keine einzige passende Anzeige.",
-  "status": "vorläufig",
+  "text": "„Agenturleitung“ im Raum Wuppertal: in 14 Tagen keine einzige passende Anzeige.",
+  "status": "belegt",
   "empfehlung": "Gibt es dagegen in: Umkreis Iserlohn, Sauerland",
   "seit": "2026-12-06",
-  "aktualisiert": "2026-12-14",
+  "aktualisiert": "2026-12-15",
   "verlauf": [
    {
     "datum": "2026-12-06",
     "status": "vorläufig"
+   },
+   {
+    "datum": "2026-12-15",
+    "status": "belegt"
    }
   ]
  },
  "region|Agenturleitung|Essen": {
-  "text": "„Agenturleitung“ im Raum Essen: in 13 Tagen keine einzige passende Anzeige.",
-  "status": "vorläufig",
+  "text": "„Agenturleitung“ im Raum Essen: in 14 Tagen keine einzige passende Anzeige.",
+  "status": "belegt",
   "empfehlung": "Gibt es dagegen in: Umkreis Iserlohn, Sauerland",
   "seit": "2026-12-06",
-  "aktualisiert": "2026-12-14",
+  "aktualisiert": "2026-12-15",
   "verlauf": [
    {
     "datum": "2026-12-06",
     "status": "vorläufig"
+   },
+   {
+    "datum": "2026-12-15",
+    "status": "belegt"
    }
   ]
  },
  "region|Teamlead Grafik/Design|Umkreis Iserlohn": {
-  "text": "„Teamlead Grafik/Design“ im Raum Umkreis Iserlohn: in 13 Tagen keine einzige passende Anzeige.",
-  "status": "vorläufig",
+  "text": "„Teamlead Grafik/Design“ im Raum Umkreis Iserlohn: in 14 Tagen keine einzige passende Anzeige.",
+  "status": "belegt",
   "empfehlung": "Auch in den anderen Regionen nichts: Titel oder Radius lockern.",
   "seit": "2026-12-06",
-  "aktualisiert": "2026-12-14",
+  "aktualisiert": "2026-12-15",
   "verlauf": [
    {
     "datum": "2026-12-06",
     "status": "vorläufig"
+   },
+   {
+    "datum": "2026-12-15",
+    "status": "belegt"
    }
   ]
  },
  "region|Teamlead Grafik/Design|Dortmund": {
-  "text": "„Teamlead Grafik/Design“ im Raum Dortmund: in 13 Tagen keine einzige passende Anzeige.",
-  "status": "vorläufig",
+  "text": "„Teamlead Grafik/Design“ im Raum Dortmund: in 14 Tagen keine einzige passende Anzeige.",
+  "status": "belegt",
   "empfehlung": "Auch in den anderen Regionen nichts: Titel oder Radius lockern.",
   "seit": "2026-12-06",
-  "aktualisiert": "2026-12-14",
+  "aktualisiert": "2026-12-15",
   "verlauf": [
    {
     "datum": "2026-12-06",
     "status": "vorläufig"
+   },
+   {
+    "datum": "2026-12-15",
+    "status": "belegt"
    }
   ]
  },
  "region|Teamlead Grafik/Design|Wuppertal": {
-  "text": "„Teamlead Grafik/Design“ im Raum Wuppertal: in 13 Tagen keine einzige passende Anzeige.",
-  "status": "vorläufig",
+  "text": "„Teamlead Grafik/Design“ im Raum Wuppertal: in 14 Tagen keine einzige passende Anzeige.",
+  "status": "belegt",
   "empfehlung": "Auch in den anderen Regionen nichts: Titel oder Radius lockern.",
   "seit": "2026-12-06",
-  "aktualisiert": "2026-12-14",
+  "aktualisiert": "2026-12-15",
   "verlauf": [
    {
     "datum": "2026-12-06",
     "status": "vorläufig"
+   },
+   {
+    "datum": "2026-12-15",
+    "status": "belegt"
    }
   ]
  },
  "region|Teamlead Grafik/Design|Essen": {
-  "text": "„Teamlead Grafik/Design“ im Raum Essen: in 13 Tagen keine einzige passende Anzeige.",
-  "status": "vorläufig",
+  "text": "„Teamlead Grafik/Design“ im Raum Essen: in 14 Tagen keine einzige passende Anzeige.",
+  "status": "belegt",
   "empfehlung": "Auch in den anderen Regionen nichts: Titel oder Radius lockern.",
   "seit": "2026-12-06",
-  "aktualisiert": "2026-12-14",
+  "aktualisiert": "2026-12-15",
   "verlauf": [
    {
     "datum": "2026-12-06",
     "status": "vorläufig"
+   },
+   {
+    "datum": "2026-12-15",
+    "status": "belegt"
    }
   ]
  },
  "region|Teamlead Grafik/Design|Sauerland": {
-  "text": "„Teamlead Grafik/Design“ im Raum Sauerland: in 13 Tagen keine einzige passende Anzeige.",
-  "status": "vorläufig",
+  "text": "„Teamlead Grafik/Design“ im Raum Sauerland: in 14 Tagen keine einzige passende Anzeige.",
+  "status": "belegt",
   "empfehlung": "Auch in den anderen Regionen nichts: Titel oder Radius lockern.",
   "seit": "2026-12-06",
-  "aktualisiert": "2026-12-14",
+  "aktualisiert": "2026-12-15",
   "verlauf": [
    {
     "datum": "2026-12-06",
     "status": "vorläufig"
+   },
+   {
+    "datum": "2026-12-15",
+    "status": "belegt"
    }
   ]
  },
  "gehalt|Marketingleitung|daten": {
-  "text": "„Marketingleitung“: nur 2 von 5 Anzeigen nennen ein Gehalt (40%). Die Gehaltsthese lässt sich noch nicht prüfen.",
+  "text": "„Marketingleitung“: nur 2 von 6 Anzeigen nennen ein Gehalt (33%). Die Gehaltsthese lässt sich noch nicht prüfen.",
   "status": "offen",
   "empfehlung": "Weiter sammeln. Bei Führungsrollen wird oft gar kein Gehalt genannt.",
   "seit": "2026-12-09",
-  "aktualisiert": "2026-12-14",
+  "aktualisiert": "2026-12-15",
   "verlauf": [
    {
     "datum": "2026-12-09",
